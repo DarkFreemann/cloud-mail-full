@@ -518,3 +518,15 @@ body::after {
     .el-form-item { margin-bottom: 14px; }
     .el-descriptions__body { overflow-x: auto; }
 }
+
+/* Avatar popup must always be visible above everything */
+.el-popper.detail-dropdown {
+    z-index: 900 !important;
+    border-radius: 20px !important;
+    background: linear-gradient(180deg, #0d2242, #06182e) !important;
+    border: 1px solid rgba(43,140,255,.4) !important;
+    box-shadow: 0 28px 65px rgba(0,0,0,.65), 0 0 36px rgba(22,119,255,.25) !important;
+    max-width: calc(100vw - 24px);
+    animation: cartel-pop .3s cubic-bezier(.22,1,.36,1) both;
+}
+.header .avatar { cursor: pointer; min-width: 44px; min-height: 44px; }
