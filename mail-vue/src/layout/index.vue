@@ -18,6 +18,13 @@
       </el-main>
     </el-container>
   </el-container>
+  <nav class="cartel-bottom-nav" aria-label="Navigation">
+    <span class="capsule" :style="{ transform: `translateX(${activeIndex * 64}px)` }"></span>
+    <button v-for="item in bottomNav" :key="item.name" :class="{ active: route.name === item.name }" @click="router.push({ name: item.name })">
+      <Icon :icon="item.icon" width="21" height="21" />
+      <span>{{ $t(item.label) }}</span>
+    </button>
+  </nav>
   <writer ref="writerRef" />
 </template>
 
@@ -25,11 +32,25 @@
 import Aside from '@/layout/aside/index.vue'
 import Header from '@/layout/header/index.vue'
 import Main from '@/layout/main/index.vue'
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { Icon } from '@iconify/vue'
 import {useUiStore} from "@/store/ui.js";
 import writer from '@/layout/write/index.vue'
 
 const uiStore = useUiStore();
+const route = useRoute();
+const router = useRouter();
+const bottomNav = [
+  { name: 'email', icon: 'hugeicons:mailbox-01', label: 'inbox' },
+  { name: 'star', icon: 'solar:star-line-duotone', label: 'starred' },
+  { name: 'all-email', icon: 'fluent:mail-list-28-regular', label: 'allMail' },
+  { name: 'setting', icon: 'fluent:settings-48-regular', label: 'settings' },
+];
+const activeIndex = computed(() => {
+  const i = bottomNav.findIndex(item => item.name === route.name);
+  return i === -1 ? 0 : i;
+});
 const writerRef = ref({})
 const isMobile = ref(window.innerWidth < 1025)
 const handleResize = () => {
