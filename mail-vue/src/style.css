@@ -496,3 +496,25 @@ body::after {
     .cartel-bottom-nav button:active { transform: scale(.94); }
     .el-main { padding-bottom: 92px !important; }
 }
+
+/* ===== v3: mobile fixes, stacking, full-tour polish ===== */
+.send { z-index: 300 !important; }
+.cartel-bottom-nav { z-index: 90 !important; }
+.el-aside.aside-show { z-index: 160 !important; }
+.el-overlay, .el-dialog__wrapper { z-index: 400 !important; }
+.el-popper, .el-dropdown__popper { z-index: 500 !important; }
+.el-message, .el-notification { z-index: 600 !important; }
+@media (max-width: 1024px) {
+    .send .write-box { width: 100% !important; height: 100dvh !important; border-radius: 0 !important; padding: 12px 12px calc(16px + env(safe-area-inset-bottom)) !important; }
+    .el-header { height: 54px !important; }
+    .el-table__body-wrapper, .el-table__header-wrapper { overflow-x: auto !important; }
+    .el-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+}
+@media (max-width: 767px) {
+    input, textarea, select, .el-input__inner { font-size: 16px !important; }
+    .el-button { padding: 8px 14px; }
+    .el-card { border-radius: 16px !important; }
+    .el-pagination { flex-wrap: wrap; row-gap: 6px; }
+    .el-form-item { margin-bottom: 14px; }
+    .el-descriptions__body { overflow-x: auto; }
+}

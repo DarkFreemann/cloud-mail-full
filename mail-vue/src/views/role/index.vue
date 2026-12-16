@@ -96,6 +96,10 @@
           <el-input-number :placeholder="$t('order')" :min="0" :max="9999" v-model.number="form.sort"
                            controls-position="right" autocomplete="off"/>
         </div>
+        <div class="dialog-input" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span>Nombre d'adresses e-mail par utilisateur (0 = illimité)</span>
+          <el-input-number v-model="form.accountCount" controls-position="right" :min="0" :max="99999" autocomplete="off"/>
+        </div>
         <el-radio-group v-model="expand" size="small" @change="expandChange" class="perm-expand">
           <el-radio-button :label="$t('expand')" :value="true"/>
           <el-radio-button :label="$t('collapse')" :value="false"/>
