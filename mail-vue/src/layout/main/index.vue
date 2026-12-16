@@ -3,9 +3,11 @@
     <div :class="accountShow && hasPerm('account:query') ? 'block-show' : 'block-hide'" @click="uiStore.accountShow = false"></div>
     <account  :class="accountShow && hasPerm('account:query') ? 'show' : 'hide'" />
     <router-view class="main-view" v-slot="{ Component,route }">
-      <keep-alive :include="['email','all-email','send','sys-setting','star','user','role','analysis','reg-key','draft']">
-        <component :is="Component" :key="route.name"/>
-      </keep-alive>
+      <transition :name="transitionName" mode="out-in">
+        <keep-alive :include="['email','all-email','send','sys-setting','star','user','role','analysis','reg-key','draft']">
+          <component :is="Component" :key="route.name"/>
+        </keep-alive>
+      </transition>
     </router-view>
   </div>
 </template>
@@ -13,13 +15,19 @@
 import account from '@/layout/account/index.vue'
 import {useUiStore} from "@/store/ui.js";
 import {useSettingStore} from "@/store/setting.js";
-import {computed, onBeforeUnmount, onMounted, watch} from "vue";
+import {computed, onBeforeUnmount, onMounted, ref, watch} from "vue";
 import { useRoute } from 'vue-router'
 import { hasPerm } from "@/perm/perm.js"
 
 const settingStore = useSettingStore()
 const uiStore = useUiStore();
 const route = useRoute()
+const pageOrder = ['email','send','draft','star','all-email','analysis','user','role','reg-key','sys-setting','setting','content']
+const transitionName = ref('page-next')
+watch(() => route.name, (to, from) => {
+  const a = pageOrder.indexOf(from), b = pageOrder.indexOf(to)
+  transitionName.value = (a !== -1 && b !== -1 && b < a) ? 'page-prev' : 'page-next'
+})
 let  innerWidth =  window.innerWidth
 
 let elNotification = null
