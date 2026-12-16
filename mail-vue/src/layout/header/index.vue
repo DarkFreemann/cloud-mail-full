@@ -42,7 +42,7 @@
       <el-dropdown
         ref="userDropdownRef"
         trigger="click"
-        :teleported="false"
+        :teleported="true"
         popper-class="detail-dropdown"
         @visible-change="userCardVisible = $event"
       >
